@@ -1,0 +1,27 @@
+{
+  "name": "apparelx-global",
+  "displayName": "ApparelX Global",
+  "version": "1.0.0",
+  "description": "Search apparel fabrics and trims on ApparelX Global (www.apparel-x.com), check your company's prices and stock after signing in, build a private AI bag and continue to the ApparelX checkout. Ships from Japan to about 50 countries.",
+  "author": {
+    "name": "DesignX Inc.",
+    "url": "https://www.apparel-x.com/"
+  },
+  "homepage": "https://www.apparel-x.com/ai_guide.php",
+  "license": "Apache-2.0",
+  "keywords": [
+    "apparel",
+    "fabric",
+    "textile",
+    "trims",
+    "sourcing",
+    "b2b",
+    "procurement",
+    "wholesale"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.apparel-x.com/ai_guide.php",
+  "supportUrl": "https://www.apparel-x.com/support.php",
+  "privacyPolicyUrl": "https://www.apparel-x.com/guide/privacypolicy",
+  "termsOfServiceUrl": "https://www.apparel-x.com/guide/termsandconditions"
+}

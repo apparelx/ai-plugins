@@ -1,0 +1,32 @@
+{
+  "name": "apparelx",
+  "interface": {
+    "displayName": "ApparelX"
+  },
+  "plugins": [
+    {
+      "name": "apparelx",
+      "source": {
+        "source": "local",
+        "path": "./plugins/apparelx"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "apparelx-global",
+      "source": {
+        "source": "local",
+        "path": "./plugins/apparelx-global"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

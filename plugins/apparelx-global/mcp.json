@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "apparelx-global": {
+      "type": "streamable-http",
+      "url": "https://www.apparel-x.com/catalog_mcp.php",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://www.apparel-x.com/catalog_oauth.php/authorize",
+            "tokenUrl": "https://www.apparel-x.com/catalog_oauth.php/token",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}

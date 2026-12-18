@@ -1,0 +1,48 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "apparelx",
+  "version": "1.0.0",
+  "description": "Search apparel fabrics and trims on ApparelX Japan (www.apparelx.jp, prices in yen), check your company's prices and stock after signing in, build a private AI bag and prepare orders that you confirm on ApparelX. ApparelX 国内版の資材カタログ。",
+  "author": {
+    "name": "DesignX Inc.",
+    "url": "https://www.apparelx.jp/"
+  },
+  "homepage": "https://www.apparelx.jp/ai_guide.php",
+  "license": "Apache-2.0",
+  "keywords": [
+    "apparel",
+    "fabric",
+    "textile",
+    "trims",
+    "sourcing",
+    "b2b",
+    "procurement",
+    "japan"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ApparelX",
+        "shortDescription": "Apparel fabrics and trims from Japan",
+        "longDescription": "Search about 25,000 apparel fabrics and trims (linings, interlinings, buttons, zippers, tapes and more) on ApparelX Japan, the B2B marketplace for apparel materials. Anyone can search and compare. ApparelX members sign in on ApparelX to check their company's prices, stock and estimated shipping dates, add materials to a private AI bag and prepare orders. Orders are always confirmed by the member on the ApparelX website, and companies that require order approval keep their approval step. For the ApparelX Japan store (www.apparelx.jp, prices in Japanese yen). Companies outside Japan should use ApparelX Global.",
+        "developerName": "DesignX Inc.",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.apparelx.jp/",
+        "supportURL": "https://www.apparelx.jp/support.php",
+        "privacyPolicyURL": "https://www.apparelx.jp/guide/privacypolicy",
+        "termsOfServiceURL": "https://www.apparelx.jp/guide/termsandconditions",
+        "defaultPrompt": [
+          "Find 100% cotton broadcloth between 100 and 140 g/m² on ApparelX and compare the widths",
+          "What is our price and stock for 10 m of ApparelX item 1079762 in White?",
+          "Add 10 m of ApparelX item 1079762 in White to my AI bag and prepare the order"
+        ],
+        "brandColor": "#E8B0C8",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

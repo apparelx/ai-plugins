@@ -1,0 +1,27 @@
+{
+  "name": "apparelx",
+  "displayName": "ApparelX",
+  "version": "1.0.0",
+  "description": "Search apparel fabrics and trims on ApparelX Japan (www.apparelx.jp, prices in yen), check your company's prices and stock after signing in, build a private AI bag and prepare orders that you confirm on ApparelX. ApparelX 国内版の資材カタログ。",
+  "author": {
+    "name": "DesignX Inc.",
+    "url": "https://www.apparelx.jp/"
+  },
+  "homepage": "https://www.apparelx.jp/ai_guide.php",
+  "license": "Apache-2.0",
+  "keywords": [
+    "apparel",
+    "fabric",
+    "textile",
+    "trims",
+    "sourcing",
+    "b2b",
+    "procurement",
+    "japan"
+  ],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://www.apparelx.jp/ai_guide.php",
+  "supportUrl": "https://www.apparelx.jp/support.php",
+  "privacyPolicyUrl": "https://www.apparelx.jp/guide/privacypolicy",
+  "termsOfServiceUrl": "https://www.apparelx.jp/guide/termsandconditions"
+}

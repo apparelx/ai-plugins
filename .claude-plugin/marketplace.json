@@ -1,0 +1,24 @@
+{
+  "name": "apparelx",
+  "owner": {
+    "name": "DesignX Inc.",
+    "url": "https://www.apparelx.jp/"
+  },
+  "metadata": {
+    "description": "ApparelX plugins for AI apps: the ApparelX Materials Catalog for the Japan store and the Global store."
+  },
+  "plugins": [
+    {
+      "name": "apparelx",
+      "source": "./plugins/apparelx",
+      "description": "Search apparel fabrics and trims on ApparelX Japan (www.apparelx.jp, prices in yen), check your company's prices and stock after signing in, build a private AI bag and prepare orders that you confirm on ApparelX. ApparelX 国内版の資材カタログ。",
+      "category": "productivity"
+    },
+    {
+      "name": "apparelx-global",
+      "source": "./plugins/apparelx-global",
+      "description": "Search apparel fabrics and trims on ApparelX Global (www.apparel-x.com), check your company's prices and stock after signing in, build a private AI bag and continue to the ApparelX checkout. Ships from Japan to about 50 countries.",
+      "category": "productivity"
+    }
+  ]
+}

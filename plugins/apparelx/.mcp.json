@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "apparelx": {
+      "type": "http",
+      "url": "https://www.apparelx.jp/catalog_mcp.php"
+    }
+  }
+}
