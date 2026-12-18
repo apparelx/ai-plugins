@@ -23,9 +23,10 @@
     "com.openai": {
       "interface": {
         "displayName": "ApparelX",
-        "shortDescription": "Apparel fabrics and trims from Japan",
+        "shortDescription": "Fabrics and trims from Japan",
         "longDescription": "Search about 25,000 apparel fabrics and trims (linings, interlinings, buttons, zippers, tapes and more) on ApparelX Japan, the B2B marketplace for apparel materials. Anyone can search and compare. ApparelX members sign in on ApparelX to check their company's prices, stock and estimated shipping dates, add materials to a private AI bag and prepare orders. Orders are always confirmed by the member on the ApparelX website, and companies that require order approval keep their approval step. For the ApparelX Japan store (www.apparelx.jp, prices in Japanese yen). Companies outside Japan should use ApparelX Global.",
         "developerName": "DesignX Inc.",
+        "category": "Shopping",
         "capabilities": [
           "Read",
           "Write"
@@ -39,7 +40,7 @@
           "What is our price and stock for 10 m of ApparelX item 1079762 in White?",
           "Add 10 m of ApparelX item 1079762 in White to my AI bag and prepare the order"
         ],
-        "brandColor": "#E8B0C8",
+        "brandColor": "#D36996",
         "composerIcon": "./assets/logo.png",
         "logo": "./assets/logo.png"
       }
