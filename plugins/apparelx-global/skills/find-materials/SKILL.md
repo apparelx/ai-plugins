@@ -9,6 +9,11 @@ Use the ApparelX Materials Catalog tools. Anyone can search and compare without 
 
 Pass the user's language in `language` (en, ja, zh-CN, zh-TW, ko, vi, fr, it, es, pt, de or ar) so that names and texts come back in that language. Pass `country` (ISO 3166-1 alpha-2) when the user ships to a known country; items not sold there are left out.
 
+## 0. When there is a list of codes, or a how-to question
+
+- When lines already have a product code or an item name (a spec sheet, an order, an email), do not search line by line: pass up to 20 lines to `catalog_match_lines`. Use `matched` lines as they are and let the user choose for `several` and `candidates`. For `discontinued`, `notSoldInCountry` and `notListed`, tell the reason and look for an alternative.
+- Answer questions about shipping fees, returns, payment, samples and accounts with `catalog_search_guides`, and link the `url` of the article. When `weak` is true, say that there is no article and give `contactUrl`.
+
 ## 1. Choose the category
 
 - Map the use and the garment to a `category`. Examples: shell fabric `FABRIC`, lining `LINING`, interfacing `INTERLINING`, buttons `BUTTONS`, zippers `FASTNERS`, ribbons, tapes and cords `TAPECORD`, elastic `GOMME`, hooks `HOOKS`, pocketing `SLEEK`, fusible stay tape `STAYTAPE`.
@@ -26,15 +31,18 @@ Add conditions to `catalog_search_materials` in this order instead of all at onc
 6. Color with `colors` (white, black and so on) or `hexColors` (close to a color). For buttons and zippers use `size`, for example `15MM` or `80CM`.
 
 - Filters listed in `ignoredFilters` of the result were not applied. Rephrase or drop them and search again.
-- Besides the default relevance order you can sort by `recommended`, `popular` (best selling last month) or `newest`.
+- Besides the default relevance order you can sort by `recommended`, `popular` (best selling last month) or `newest`. For best sellers or new items, `sort` works without any other condition.
+- To avoid items that are scheduled to be discontinued, pass `plannedDiscontinuation: false`.
 
 ## 3. No or few results
 
 - Relax one condition at a time: widen the weight range, then drop hand feel, then drop color, then lower the minimum percent, then shorten `query`.
 - Always tell the user which condition you relaxed.
+- An empty result has `codeMatches` with the reason for each product code (excluded by another filter, no longer sold, not sold in the country, or not listed), and `relaxed` with the conditions to drop and how many items match then.
 
 ## 4. Compare and find alternatives
 
+- Read the details of up to 10 items in one call with `itemIds` of `catalog_get_material` (call again with `remainingItemIds` if there are any).
 - Put 2 to 5 items side by side with `catalog_compare_materials` and show the differences (composition, weight, width, hand feel, unit, order rule, stock band) as a table.
 - For items that are scheduled to be discontinued (`plannedDiscontinuation` is true), out of stock or no longer sold, say so first and offer alternatives with `catalog_find_similar` (basis photo, handFeel or related).
 

@@ -11,6 +11,7 @@ The order history tools work only for members who kept "Also read your order his
 
 - `order_list` lists the member's own orders, newest first. `status` is open (not fully shipped yet), shipped (shipped or partly shipped) or all. Filter by order dates or by a keyword (product number, brand name, item code or item name).
 - `order_get` returns one order: status, amounts, payment method, lines, shipments (carrier, tracking number and tracking page) and the ApparelX page where the order documents (order details, delivery note or invoice, receipt) are printed.
+- `order_changes` returns only the orders that changed after a time (`since`): new orders, status, estimated shipping date, shipments, tracking numbers and cancellations. Use it for a daily check or when the user asks what is new, and start the next check from `nextSince` of the last result. When nothing changed, say so briefly.
 - Estimated shipping dates are not confirmed dates.
 - Orders of other people in the company, delivery addresses, phone numbers and email addresses are not returned. Say so when asked.
 

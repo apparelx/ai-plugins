@@ -14,6 +14,7 @@ Pick ApparelX materials for each part of the garment from the spec sheet the use
 
 ## 2. Find candidates for each part
 
+- Pass the lines that have a product code or an item name to `catalog_match_lines` first, 20 lines at a time, with the line number of the spec sheet in `ref`. When a line is not decided, show the candidates and let the user choose; for items no longer sold, offer an alternative. Search as below only for the parts without a code.
 - Map each part to a category (shell fabric `FABRIC`, lining `LINING`, interfacing `INTERLINING`, pocketing `SLEEK`, buttons `BUTTONS`, zippers `FASTNERS`, tapes `TAPECORD`, elastic `GOMME`, hooks `HOOKS`, thread `SEWINGTHREADS`, shoulder pads `SHOULDERPADS` and so on).
 - Find 2 or 3 candidates per part with `catalog_search_materials` and compare them with `catalog_compare_materials`. Avoid items scheduled to be discontinued, or say that they are.
 - To match colors, search lining, zippers and thread with `hexColors` close to the shell fabric color.
@@ -21,7 +22,7 @@ Pick ApparelX materials for each part of the garment from the spec sheet the use
 ## 3. Work out the quantities
 
 - Quantity = consumption per garment × number of garments × (1 + loss rate). Ask the user for the loss rate if it is not given.
-- Round up to the order rule from `catalog_get_buying_options` (unit, minimum, step, maximum) and show how much you rounded up.
+- Round up to the order rule from `catalog_get_buying_options` (unit, minimum, step, maximum) and show how much you rounded up. `items` checks up to 10 lines in one call.
 
 ## 4. Put it together
 

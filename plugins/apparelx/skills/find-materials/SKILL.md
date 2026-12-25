@@ -9,6 +9,11 @@ ApparelX の資材カタログの道具で探す。探す・比べるのはロ�
 
 道具の既定の言葉は英語なので、日本語で答える時は各道具に `language: "ja"` を付ける。
 
+## 0. 品番・品名の一覧がある時、使い方を聞かれた時
+
+- 品番や品名がもう分かっている行(仕様書・注文書・メール)は、1 行ずつ探さず、`catalog_match_lines` に 20 行ずつ渡す。結果が `matched` の行はそのまま使い、`several`・`candidates` の行は本人に選んでもらう。`discontinued`・`notSoldInCountry`・`notListed` は、わけを伝えて代わりを探す。
+- 送料・返品・支払い・サンプル・会員登録などの使い方の問いは `catalog_search_guides` で記事を引き、`url` を付けて答える。`weak` が true の時は記事が無いと伝え、`contactUrl` を案内する。
+
 ## 1. 分類を決める
 
 - 用途と服の種類から分類(`category`)を決める。例: 表地は `FABRIC`、裏地は `LINING`、芯地は `INTERLINING`、ボタンは `BUTTONS`、ファスナーは `FASTNERS`、リボン・テープ・コードは `TAPECORD`、ゴムは `GOMME`、ホックは `HOOKS`、袋布(スレキ)は `SLEEK`、伸止テープは `STAYTAPE`。
@@ -26,15 +31,18 @@ ApparelX の資材カタログの道具で探す。探す・比べるのはロ�
 6. 色 `colors`(white・black など)か `hexColors`(近い色)。ボタン・ファスナーは `size`(例 `15MM`・`80CM`)。
 
 - 結果の `ignoredFilters` に出た条件は効いていない。言い換えるか外して探し直す。
-- 並びは既定(relevance)のほか、`recommended`・`popular`(先月よく売れた順)・`newest` がある。
+- 並びは既定(relevance)のほか、`recommended`・`popular`(先月よく売れた順)・`newest` がある。売れ筋や新着を聞かれた時は、条件なしで `sort` だけを渡せる。
+- 廃番予定の物を避ける時は `plannedDiscontinuation: false`。
 
 ## 3. 0 件・少ない時
 
 - 条件を 1 つずつゆるめる: 目付の幅を広げる → 風合いを外す → 色を外す → 混率の下限を下げる → `query` を短い言葉にする。
 - どの条件をゆるめたかを、必ず答えに書く。
+- 0 件の結果の `codeMatches` は、品番ごとのわけ(ほかの条件で外れた・掲載が終わった・その国では売らない・載っていない)。`relaxed` は、外すと当たる条件と件数。
 
 ## 4. 比べる・代わりを探す
 
+- 詳しい中身は `catalog_get_material` に `itemIds` で 10 品まで渡して読む(`remainingItemIds` があれば続きを読む)。
 - 2〜5 点は `catalog_compare_materials` で並べ、混率・目付・幅・風合い・単位・注文の決まり・在庫の目安の違いを表にする。
 - 廃番予定(`plannedDiscontinuation` が true)・在庫なし・販売の終わった物は、そのことを先に伝え、`catalog_find_similar`(basis は photo・handFeel・related)で代わりを出す。
 
